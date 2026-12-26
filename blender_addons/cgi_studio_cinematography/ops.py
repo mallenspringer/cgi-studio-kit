@@ -81,7 +81,9 @@ def configure_camera(
         cam_data.dof.focus_object = bpy.data.objects[focus_target_name]
     else:
         cam_data.dof.focus_object = None
-        cam_data.dof.focus_distance = float(cfg.get("focus_distance", 4.0))
+        focus_dist = cfg.get("focus_distance")
+        if focus_dist is not None:
+            cam_data.dof.focus_distance = float(focus_dist)
 
     dutch_deg = float(cfg.get("dutch_roll_deg", 0.0))
     if abs(dutch_deg) > 1e-4:
