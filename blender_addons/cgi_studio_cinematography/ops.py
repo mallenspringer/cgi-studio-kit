@@ -237,3 +237,101 @@ def apply_agx_grade(
         "look": scene.view_settings.look,
         "exposure": scene.view_settings.exposure,
     }
+
+
+def _set_comp_input(
+    node: bpy.types.Node,
+    name: str,
+    value: Any,
+    socket_type: str | None = None,
+) -> bool:
+    for sock in node.inputs:
+        if sock.name != name:
+            continue
+        if socket_type is not None and sock.type != socket_type:
+            continue
+        try:
+            sock.default_value = value
+            return True
+        except Exception:
+            continue
+    return False
+
+
+def apply_compositor_preset(
+    scene: bpy.types.Scene,
+    params: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Configure a Blender 5.2+ compositor node group for lookdev/final grading.
+
+    Presets: 'none', 'western_warm_cool', 'lantern_bloom', 'western_master', 'noir_contrast'.
+    Uses scene.compositing_node_group (Blender 5.2+) and avoids VIEW_3D context.
+    """
+    cfg = params or {}
+    preset = str(cfg.get("preset", "western_master"))
+    bloom_strength = float(cfg.get("bloom_strength", 0.28))
+    warm_cool_factor = float(cfg.get("warm_cool_factor", 0.42))
+
+    if preset == "none":
+        if hasattr(scene, "compositing_node_group"):
+            scene.compositing_node_group = None
+        if hasattr(scene, "render"):
+            scene.render.use_compositing = False
+        return {"preset": "none", "enabled": False, "nodes": []}
+
+    ng_name = f"CGI_Comp_{preset}"
+    old = bpy.data.node_groups.get(ng_name)
+    if old is not None:
+        bpy.data.node_groups.remove(old, do_unlink=True)
+
+    ng = bpy.data.node_groups.new(ng_name, "CompositorNodeTree")
+    ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+
+    rl = ng.nodes.new("CompositorNodeRLayers")
+    rl.location = (-400, 0)
+    last_out = rl.outputs["Image"]
+    nodes_created: list[str] = ["CompositorNodeRLayers"]
+
+    if preset in ("western_warm_cool", "western_master", "noir_contrast"):
+        cb = ng.nodes.new("CompositorNodeColorBalance")
+        cb.location = (-100, 0)
+        _set_comp_input(cb, "Type", "Lift/Gamma/Gain")
+        if preset == "noir_contrast":
+            _set_comp_input(cb, "Factor", min(1.0, warm_cool_factor))
+            _set_comp_input(cb, "Lift", (0.94, 0.96, 1.02, 1.0), "RGBA")
+            _set_comp_input(cb, "Gamma", (0.96, 0.96, 0.97, 1.0), "RGBA")
+            _set_comp_input(cb, "Gain", (1.06, 1.05, 1.03, 1.0), "RGBA")
+        else:
+            # Subtle cool blue shadows + warm amber lantern highlights
+            _set_comp_input(cb, "Factor", min(1.0, warm_cool_factor))
+            _set_comp_input(cb, "Lift", (0.95, 0.97, 1.04, 1.0), "RGBA")
+            _set_comp_input(cb, "Gamma", (1.01, 1.00, 0.98, 1.0), "RGBA")
+            _set_comp_input(cb, "Gain", (1.06, 1.01, 0.93, 1.0), "RGBA")
+        ng.links.new(last_out, cb.inputs["Image"])
+        last_out = cb.outputs["Image"]
+        nodes_created.append("CompositorNodeColorBalance")
+
+    if preset in ("lantern_bloom", "western_master"):
+        glare = ng.nodes.new("CompositorNodeGlare")
+        glare.location = (180, 0)
+        _set_comp_input(glare, "Type", "Fog Glow")
+        _set_comp_input(glare, "Quality", "Medium")
+        _set_comp_input(glare, "Threshold", 1.15)
+        _set_comp_input(glare, "Strength", max(0.0, min(1.0, bloom_strength)))
+        _set_comp_input(glare, "Size", 0.55)
+        _set_comp_input(glare, "Tint", (1.0, 0.88, 0.72, 1.0), "RGBA")
+        ng.links.new(last_out, glare.inputs["Image"])
+        last_out = glare.outputs["Image"]
+        nodes_created.append("CompositorNodeGlare")
+
+    out = ng.nodes.new("NodeGroupOutput")
+    out.location = (440, 0)
+    ng.links.new(last_out, out.inputs["Image"])
+    nodes_created.append("NodeGroupOutput")
+
+    if hasattr(scene, "compositing_node_group"):
+        scene.compositing_node_group = ng
+    if hasattr(scene, "render"):
+        scene.render.use_compositing = True
+
+    return {"preset": preset, "enabled": True, "node_group": ng.name, "nodes": nodes_created}

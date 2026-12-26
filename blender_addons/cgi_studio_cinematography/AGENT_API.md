@@ -21,6 +21,7 @@ ops.configure_camera(scene, scene.camera, {"focal_length_mm": 85.0, "fstop": 2.0
 ops.add_handheld_shake(scene, scene.camera, {"style": "steadicam"})
 ops.apply_lighting_rig(scene, {"preset": "western_saloon", "intensity_scale": 1.0, "rim_boost": 1.4})
 ops.apply_agx_grade(scene, {"look": "AgX - Medium High Contrast", "exposure": 0.1})
+ops.apply_compositor_preset(scene, {"preset": "western_master", "bloom_strength": 0.28, "warm_cool_factor": 0.42})
 ```
 
 ## Smoke Test

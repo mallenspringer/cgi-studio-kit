@@ -58,6 +58,22 @@
         },
         "exposure": { "type": "float", "default": 0.0, "min": -3.0, "max": 3.0, "description": "Exposure stops offset" }
       }
+    },
+    {
+      "id": "apply_compositor_preset",
+      "label": "Apply Compositor Grading Preset",
+      "callable": "apply_compositor_preset",
+      "description": "Configures a Blender 5.2+ compositor node group (Western warm/cool split, lantern Fog Glow bloom, or Noir contrast).",
+      "params": {
+        "preset": {
+          "type": "enum",
+          "default": "western_master",
+          "options": ["none", "western_warm_cool", "lantern_bloom", "western_master", "noir_contrast"],
+          "description": "Compositor preset to build and enable"
+        },
+        "bloom_strength": { "type": "float", "default": 0.28, "min": 0.0, "max": 1.0, "description": "Fog Glow bloom strength" },
+        "warm_cool_factor": { "type": "float", "default": 0.42, "min": 0.0, "max": 1.0, "description": "Color balance split strength" }
+      }
     }
   ]
 }
