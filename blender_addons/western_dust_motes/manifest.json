@@ -1,0 +1,33 @@
+{
+  "id": "western_dust_motes",
+  "name": "Western Dust Motes",
+  "version": "0.1.0",
+  "engine": "blender",
+  "engine_min_version": "5.2.0",
+  "categories": ["vfx", "lighting"],
+  "description": "Spawns deterministic sunlit floating dust motes with gentle animated drift across interior saloon light shafts.",
+  "entry_module": "western_dust_motes",
+  "manual_ui_panel": true,
+  "operations": [
+    {
+      "id": "spawn_dust_motes",
+      "label": "Spawn Dust Motes",
+      "callable": "spawn_dust_motes",
+      "description": "Creates or replaces the CGI_DustMotes collection with seeded animated sunlit particles.",
+      "params": {
+        "count": { "type": "int", "default": 80, "min": 10, "max": 300, "description": "Number of floating dust motes" },
+        "size": { "type": "float", "default": 0.014, "min": 0.004, "max": 0.05, "description": "Base mote radius in meters" },
+        "drift_speed": { "type": "float", "default": 0.18, "min": 0.02, "max": 1.0, "description": "Upward drift distance over shot range (meters)" },
+        "emission_strength": { "type": "float", "default": 2.5, "min": 0.2, "max": 10.0, "description": "Warm sunlit glow intensity" },
+        "seed": { "type": "int", "default": 42, "min": 0, "max": 999999, "description": "Deterministic random seed" }
+      }
+    },
+    {
+      "id": "clear_dust_motes",
+      "label": "Clear Dust Motes",
+      "callable": "clear_dust_motes",
+      "description": "Removes all objects in the CGI_DustMotes collection.",
+      "params": {}
+    }
+  ]
+}

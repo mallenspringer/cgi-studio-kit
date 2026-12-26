@@ -9,6 +9,7 @@
 | Plugin ID | Engine / Version | Category | Path | Summary |
 | :--- | :--- | :--- | :--- | :--- |
 | `cgi_studio_cinematography` | Blender `5.2+` | `camera`, `lighting`, `grading` | `blender_addons/cgi_studio_cinematography/AGENT_API.md` | Lens/DOF presets, handheld micro-shake camera noise, 3-point/Western practical lighting rigs, and AgX filmic look presets. |
+| `western_dust_motes` | Blender `5.2+` | `vfx`, `lighting` | `blender_addons/western_dust_motes/AGENT_API.md` | Deterministic shared-mesh floating sunlit dust motes with animated drift for dusty interiors & light shafts. |
 
 ---
 
