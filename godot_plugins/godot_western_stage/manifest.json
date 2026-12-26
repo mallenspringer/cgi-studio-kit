@@ -1,0 +1,33 @@
+{
+  "id": "godot_western_stage",
+  "name": "Godot Western Stage & Movie Maker",
+  "version": "0.1.0",
+  "engine": "godot",
+  "engine_min_version": "4.7.0",
+  "categories": ["lighting", "camera"],
+  "description": "Godot 4.7 Forward+ stage lighting, volumetric-friendly WorldEnvironment atmosphere, and deterministic Movie Maker Camera3D rig for GLB shots.",
+  "entry_module": "stage_helper.gd",
+  "manual_ui_panel": false,
+  "operations": [
+    {
+      "id": "apply_saloon_atmosphere",
+      "label": "Apply Saloon Atmosphere",
+      "callable": "apply_saloon_atmosphere",
+      "description": "Creates a WorldEnvironment with ACES tonemapping, subtle warm-cool ambient lighting, and motivated doorway + lantern lights.",
+      "params": {
+        "exposure": { "type": "float", "default": 0.0, "min": -3.0, "max": 3.0, "description": "Tonemap exposure adjustment" },
+        "rim_boost": { "type": "float", "default": 1.3, "min": 0.0, "max": 5.0, "description": "Doorway shaft rim intensity multiplier" },
+        "fog_density": { "type": "float", "default": 0.015, "min": 0.0, "max": 0.2, "description": "Subtle dusty interior fog density" }
+      }
+    },
+    {
+      "id": "setup_stage_camera",
+      "label": "Setup Stage Camera",
+      "callable": "setup_stage_camera",
+      "description": "Configures Camera3D vertical FOV from 35mm full-frame focal length and aims at the target point.",
+      "params": {
+        "focal_length_mm": { "type": "float", "default": 35.0, "min": 14.0, "max": 200.0, "description": "Equivalent 35mm focal length" }
+      }
+    }
+  ]
+}

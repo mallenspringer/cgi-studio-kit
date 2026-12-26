@@ -17,7 +17,7 @@
 
 | Plugin ID | Engine / Version | Category | Path | Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| *(Phase 4)* | Godot `4.7+` | — | `godot_plugins/README.md` | Planned Movie Maker stage & real-time lighting/particle plugins. |
+| `godot_western_stage` | Godot `4.7+` | `lighting`, `camera` | `godot_plugins/godot_western_stage/AGENT_API.md` | Forward+ ACES atmosphere, Western doorway/lantern lighting rig, and 35mm-equivalent Camera3D Movie Maker helper. |
 
 ---
 
