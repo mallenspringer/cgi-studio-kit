@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mallenspringer/cgi-studio-kit/schemas/plugin-manifest.schema.json",
+  "title": "CGIStudio Plugin Manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "engine", "engine_min_version", "categories", "description", "entry_module", "operations"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Python-safe unique plugin ID matching its directory name."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable label shown in CGIStudio's annotation plugin picker and Blender UI."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "engine": {
+      "type": "string",
+      "enum": ["blender", "godot"]
+    },
+    "engine_min_version": {
+      "type": "string",
+      "description": "Minimum supported engine version, e.g. '5.2.0' or '4.7.0'."
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["camera", "lighting", "grading", "physics", "rigging", "animation", "modeling", "materials", "audio_sync", "vfx"]
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "Short summary shown in UI tooltips and agent plugin discovery."
+    },
+    "entry_module": {
+      "type": "string",
+      "description": "Python module or GDScript entry path callable headlessly (e.g. 'cgi_studio_cinematography')."
+    },
+    "manual_ui_panel": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the plugin also registers a manual UI panel inside Blender/Godot."
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "callable", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "callable": { "type": "string", "description": "Fully qualified headless function name, e.g. 'apply_western_lighting'." },
+          "description": { "type": "string" },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["type", "default"],
+              "properties": {
+                "type": { "type": "string", "enum": ["float", "int", "bool", "string", "enum", "color"] },
+                "default": {},
+                "min": { "type": "number" },
+                "max": { "type": "number" },
+                "options": { "type": "array", "items": { "type": "string" } },
+                "description": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

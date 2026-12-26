@@ -1,0 +1,20 @@
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+
+# Python / Blender cache
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.blend1
+*.blend2
+
+# Local renders / temp outputs
+renders/
+exports/
+tmp/

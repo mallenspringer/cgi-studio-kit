@@ -1,0 +1,63 @@
+{
+  "id": "cgi_studio_cinematography",
+  "name": "Cinematography & Western Lighting",
+  "version": "0.1.0",
+  "engine": "blender",
+  "engine_min_version": "5.2.0",
+  "categories": ["camera", "lighting", "grading"],
+  "description": "Director-friendly lens/DOF setup, subtle handheld camera micro-shake, 3-point & Western practical saloon lighting rigs, and AgX filmic look presets.",
+  "entry_module": "cgi_studio_cinematography",
+  "manual_ui_panel": true,
+  "operations": [
+    {
+      "id": "configure_camera",
+      "label": "Configure Lens & DOF",
+      "callable": "configure_camera",
+      "description": "Sets focal length (mm), sensor width, f-stop, optional focus target object, and Dutch roll.",
+      "params": {
+        "focal_length_mm": { "type": "float", "default": 50.0, "min": 14.0, "max": 200.0, "description": "35mm full-frame focal length" },
+        "fstop": { "type": "float", "default": 2.8, "min": 1.2, "max": 16.0, "description": "Aperture f-stop for depth of field" },
+        "use_dof": { "type": "bool", "default": true, "description": "Enable camera depth of field" },
+        "focus_distance": { "type": "float", "default": 4.0, "min": 0.2, "max": 100.0, "description": "Fallback focus distance in meters if no focus object is set" },
+        "dutch_roll_deg": { "type": "float", "default": 0.0, "min": -25.0, "max": 25.0, "description": "Optional Dutch angle roll in degrees" }
+      }
+    },
+    {
+      "id": "add_handheld_shake",
+      "label": "Add Handheld Camera Motion",
+      "callable": "add_handheld_shake",
+      "description": "Applies subtle organic F-Curve noise to camera rotation for steadicam or handheld feel.",
+      "params": {
+        "style": { "type": "enum", "default": "steadicam", "options": ["steadicam", "handheld", "tense"], "description": "Shake intensity preset" },
+        "strength": { "type": "float", "default": 0.008, "min": 0.0, "max": 0.05, "description": "Rotation noise amplitude in radians" },
+        "scale_frames": { "type": "float", "default": 24.0, "min": 4.0, "max": 90.0, "description": "Noise wavelength in frames" }
+      }
+    },
+    {
+      "id": "apply_lighting_rig",
+      "label": "Apply Lighting Rig Preset",
+      "callable": "apply_lighting_rig",
+      "description": "Creates or updates a motivated 3-point, noir rim, or Western saloon lantern + doorway shaft lighting rig.",
+      "params": {
+        "preset": { "type": "enum", "default": "western_saloon", "options": ["three_point", "noir_rim", "western_saloon"], "description": "Lighting style preset" },
+        "intensity_scale": { "type": "float", "default": 1.0, "min": 0.1, "max": 5.0, "description": "Global multiplier for rig energy" },
+        "rim_boost": { "type": "float", "default": 1.2, "min": 0.0, "max": 5.0, "description": "Rim/backlight boost for dark silhouette separation" }
+      }
+    },
+    {
+      "id": "apply_agx_grade",
+      "label": "Apply AgX Color Grade",
+      "callable": "apply_agx_grade",
+      "description": "Configures Blender AgX view transform, contrast look, and exposure bias.",
+      "params": {
+        "look": {
+          "type": "enum",
+          "default": "AgX - Medium High Contrast",
+          "options": ["None", "AgX - Base Contrast", "AgX - Medium High Contrast", "AgX - High Contrast", "AgX - Punchy"],
+          "description": "AgX contrast look"
+        },
+        "exposure": { "type": "float", "default": 0.0, "min": -3.0, "max": 3.0, "description": "Exposure stops offset" }
+      }
+    }
+  ]
+}

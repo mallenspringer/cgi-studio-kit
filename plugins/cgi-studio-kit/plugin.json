@@ -1,0 +1,12 @@
+{
+  "name": "cgi-studio-kit",
+  "displayName": "CGI Studio Kit",
+  "description": "Shared Blender/Godot cinematography plugins, filmmaking vernacular reference, and director-annotation skills for CGIStudio.",
+  "version": "0.1.0",
+  "repository": "https://github.com/mallenspringer/cgi-studio-kit",
+  "suggestedPrompts": [
+    "Apply this director annotation to the shot using CGI Studio Kit plugins",
+    "Author a new reusable Blender plugin in cgi-studio-kit",
+    "Review lighting and camera lens settings using the cinematography reference"
+  ]
+}
