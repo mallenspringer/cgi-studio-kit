@@ -15,10 +15,11 @@ Translate multimodal director feedback (drawn lines/arrows on a paused frame + s
 
 ## Steps
 
-1. **Read the Full Annotation Packet**
-   - Inspect `annotated_frame.png` (and clean reference frame if provided) carefully—note every drawn arrow, circle, sightline, or framing box.
-   - Read `context.json` (`scene_id`, `shot_id`, `frame`, `timecode_sec`, `audio_beat_context`, `selected_plugins[]`, `instruction_text`).
-   - Read the target shot's declarative spec (`shot.json`) and Python/Godot generator script.
+1. **Read the Full Annotation Packet & Route Automatically**
+   - Inspect `annotated_frame.png` (and clean reference frame if provided) carefully—note every drawn brush stroke, arrow, circle, sightline, or framing box.
+   - Read `packet.json` (`scene_id`, `shot_id`, `frame_in_shot`, `timecode_in_shot_sec`, `audio_beat_context`, `selected_plugins[]`, `instruction_text`, `voice_transcript`).
+   - Follow the `cgi-route-engine` skill and `reference/engines/blender-vs-godot-workflow.md` to decide automatically from context whether the note targets **Blender**, **Godot**, **both**, or an **NLE transition / editorial cut** (`project.json` `transitions[]`, `trim_in_frames`, `trim_out_frames`). The director does NOT need to select a transition or toggle an engine first.
+   - Read the target shot's declarative spec (`shot.json`) and Python/Godot generator script (and `project.json` when transitions, audio channels, or shot backend are relevant).
 
 2. **Consult Cinematography & Selected Plugins**
    - Read `C:\Users\Michael\Documents\00 - apps\cgi-studio-kit\reference\cinematography\filmmaking-vernacular.md` when translating lens, lighting, camera movement, blocking, or AgX grading terms.
