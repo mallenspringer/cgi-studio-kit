@@ -39,6 +39,13 @@ The director should **never** have to manually flip a Blender vs. Godot toggle b
 
 ---
 
-## 3. Field Notes & Evolving Rulings (Agents Append Here)
+## 3. Shared Godot 4.7 Expertise (`game-studio-kit`)
+For engine-level Godot 4.7 rendering, shaders, procedural `ArrayMesh` winding/colors, DOF/glow quirks, and `Godot_console.exe` headless verification, consult the sibling reference docs (read-only — do not copy game-specific C# libraries into `cgi-studio-kit`):
+- `C:\Users\Michael\Documents\00 - apps\game-studio-kit\reference\engines\godot\4.7-rendering-and-shaders.md`
+- `C:\Users\Michael\Documents\00 - apps\game-studio-kit\reference\engines\godot\4.7-csharp-build-and-verification.md`
+
+---
+
+## 4. Field Notes & Evolving Rulings (Agents Append Here)
 
 - **2026-12-27 (Initial Baseline):** Blender 5.2.3 LTS handles procedural modeling, rigging, and 5-shot `blocking`/`lookdev`/`final` renders cleanly; Godot 4.7.2 Forward+ Movie Maker (`--write-movie --fixed-fps 24`) verified for runtime `.glb` loading via `GLTFDocument` + `godot_western_stage` lighting.

@@ -11,8 +11,12 @@ description: >-
 
 Use this skill whenever executing a director annotation or chat instruction in **CGIStudio**.
 
-## 1. Consult the Living Workflow Doc
+## 1. Consult the Living Workflow Doc & Godot Reference
 Read `C:\Users\Michael\Documents\00 - apps\cgi-studio-kit\reference\engines\blender-vs-godot-workflow.md` to stay aligned with the studio's current pragmatic split between Blender and Godot.
+
+When working on Godot shaders, procedural meshes, lighting, glow/DOF, or `Godot_console.exe` headless verification, also consult:
+- `C:\Users\Michael\Documents\00 - apps\game-studio-kit\reference\engines\godot\4.7-rendering-and-shaders.md`
+- `C:\Users\Michael\Documents\00 - apps\game-studio-kit\reference\engines\godot\4.7-csharp-build-and-verification.md`
 
 ## 2. Routing Decision Checklist
 Inspect the director's note, drawn strokes, selected plugins, and nearby timeline context (`shot.json`, `project.json`, adjacent `transitions`):
